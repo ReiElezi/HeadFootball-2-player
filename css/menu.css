@@ -1,0 +1,247 @@
+/* =========================================================
+   menu.css — menuja kryesore, ekrani i zgjedhjes, kartat
+   ========================================================= */
+
+/* ---------- Ekrani i ngarkimit ---------- */
+
+.loader {
+  display: grid;
+  gap: 22px;
+  justify-items: center;
+  width: min(90vw, 560px);
+}
+
+.load-track {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.load-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 0.16s ease-out;
+}
+
+.load-label { color: var(--text-dim); font-size: 15px; letter-spacing: 0.1em; }
+
+/* Paralajmërimi kur loja hapet me dopio-klik (file://) */
+.file-warning {
+  margin-top: 8px;
+  padding: 22px 26px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 193, 74, 0.45);
+  background: rgba(40, 30, 10, 0.75);
+  text-align: center;
+  line-height: 1.6;
+  max-width: 560px;
+}
+
+.file-warning h2 { font-size: 22px; color: var(--accent-2); margin-bottom: 10px; }
+.file-warning p { font-size: 15px; color: var(--text); }
+.file-warning .file-cmd { margin: 12px 0; font-size: 18px; color: var(--success); }
+.file-warning .file-alt { font-size: 13px; color: var(--text-dim); margin-top: 10px; }
+
+.file-warning code {
+  background: rgba(0, 0, 0, 0.45);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-family: 'Consolas', monospace;
+  color: var(--accent);
+}
+
+/* ---------- Menuja kryesore ---------- */
+
+.menu-wrap {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  grid-template-areas: 'logo logo' 'buttons stats';
+  gap: clamp(18px, 3vw, 46px);
+  align-items: start;
+  width: min(96vw, 1180px);
+}
+
+.menu-wrap .logo { grid-area: logo; margin-bottom: 8px; }
+
+.menu-buttons {
+  grid-area: buttons;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.menu-buttons .btn { width: 100%; padding: 18px 26px; font-size: clamp(17px, 1.5vw, 24px); }
+
+.panel-stats { grid-area: stats; max-width: none; }
+.panel-stats h2 { font-size: 20px; letter-spacing: 0.2em; }
+.panel-stats h3 { font-size: 15px; color: var(--text-dim); margin: 18px 0 8px; letter-spacing: 0.18em; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+}
+
+.stat {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+.stat-label { color: var(--text-dim); }
+.stat-value { font-weight: 700; color: var(--accent-2); }
+
+.controls-line { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+.controls-line b { color: var(--text); margin-right: 6px; }
+
+.exit-note {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--text-dim);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.exit-note.is-visible { opacity: 1; }
+
+/* ---------- Ekrani i zgjedhjes ---------- */
+
+#screen-select { align-content: start; }
+
+.select-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 4px 16px;
+  background: linear-gradient(180deg, rgba(6, 12, 20, 0.98), rgba(6, 12, 20, 0));
+}
+
+/* Renditja: NDESHJA (modaliteti, moti, stadiumi, koha) → LOJTARI 1 → LOJTARI 2 */
+.select-body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.6vw, 24px);
+  width: min(96vw, 1180px);
+  margin: 0 auto;
+  padding-bottom: 24px;
+}
+
+.block-title {
+  text-align: center;
+  letter-spacing: 0.26em;
+  color: var(--accent);
+  padding-bottom: 6px;
+}
+
+.player-column, .shared-column {
+  background: var(--bg-panel-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(12px, 1.2vw, 22px);
+}
+
+.player-title { text-align: center; letter-spacing: 0.24em; padding-bottom: 8px; }
+.player-title.p1 { color: var(--p1); }
+.player-title.p2 { color: var(--p2); }
+
+.preview {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  border-radius: var(--radius);
+  background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.09), transparent 70%);
+  border: 1px solid var(--preview-accent, var(--border));
+  min-height: 150px;
+}
+
+.preview canvas { width: clamp(80px, 7vw, 118px); height: auto; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5)); }
+
+.preview-name {
+  grid-column: 1 / -1;
+  text-align: center;
+  display: grid;
+  gap: 2px;
+}
+.preview-name strong { font-size: 18px; }
+.preview-name span { font-size: 13px; color: var(--text-dim); }
+
+/* ---------- Kartat ---------- */
+
+.card-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px 2px 10px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+}
+
+.card-row-wrap { flex-wrap: wrap; overflow-x: visible; justify-content: center; }
+
+.card-row::-webkit-scrollbar { height: 7px; }
+.card-row::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+.card-row::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.06); border-radius: 4px; }
+
+.card {
+  flex: 0 0 auto;
+  width: clamp(96px, 8vw, 126px);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(28, 44, 70, 0.9), rgba(14, 24, 40, 0.9));
+  color: var(--text);
+  font-family: var(--font);
+  padding: 8px 6px 10px;
+  cursor: pointer;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.2s ease;
+}
+
+.card:hover { transform: translateY(-4px) scale(1.03); border-color: var(--card-accent, var(--accent)); }
+
+.card.is-selected {
+  border-color: var(--card-accent, var(--accent));
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.18), 0 10px 26px rgba(0, 0, 0, 0.5);
+  background: linear-gradient(180deg, rgba(48, 76, 118, 0.95), rgba(18, 32, 54, 0.95));
+}
+
+.card-art { display: grid; place-items: center; height: clamp(58px, 5vw, 76px); }
+.card-canvas { max-width: 100%; max-height: 100%; width: auto; height: 100%; }
+.card-icon { font-size: clamp(28px, 2.6vw, 40px); line-height: 1.2; }
+
+.card-label {
+  font-weight: 700;
+  font-size: clamp(12px, 1vw, 15px);
+  text-align: center;
+  line-height: 1.15;
+}
+
+.card-sub {
+  font-size: 11px;
+  color: var(--text-dim);
+  text-align: center;
+  line-height: 1.15;
+  max-height: 26px;
+  overflow: hidden;
+}
+
+/* ---------- Cilësimet ---------- */
+
+.panel-settings .row-actions .btn { justify-self: center; }

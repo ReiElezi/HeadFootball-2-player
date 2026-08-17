@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Ultimate Head Football — lojë futbolli 2D me HTML5 Canvas dhe Vanilla JavaScript." />
+  <meta name="theme-color" content="#0a1424" />
+  <title>Ultimate Head Football</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/menu.css" />
+  <link rel="stylesheet" href="css/game.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Fusha e lojës -->
+    <canvas id="game-canvas" width="1920" height="1080" aria-label="Ultimate Head Football"></canvas>
+    <div id="fps" class="hidden">60 FPS</div>
+
+    <!-- Kontrollet me prekje (mobile) -->
+    <div id="touch-controls" class="hidden">
+      <div class="touch-cluster touch-left">
+        <button class="touch-btn" data-touch="left" aria-label="Majtas">◀</button>
+        <button class="touch-btn" data-touch="right" aria-label="Djathtas">▶</button>
+      </div>
+      <div class="touch-cluster touch-right">
+        <button class="touch-btn touch-jump" data-touch="jump" aria-label="Kërce">▲</button>
+        <button class="touch-btn touch-shoot" data-touch="shoot" aria-label="Godit">⚽</button>
+      </div>
+    </div>
+
+    <!-- Ndërfaqja -->
+    <div id="ui">
+
+      <!-- NGARKIMI -->
+      <section class="screen is-active" id="screen-loading">
+        <div class="loader">
+          <h1 class="logo">ULTIMATE<span>HEAD FOOTBALL</span></h1>
+          <div class="load-track"><div id="load-bar" class="load-bar"></div></div>
+          <p id="load-label" class="load-label" data-i18n="loading">Duke ngarkuar…</p>
+
+          <!-- Shfaqet vetëm kur faqja hapet me dopio-klik (file://) -->
+          <div id="file-warning" class="file-warning hidden">
+            <h2>⚠️ Hape me server lokal</h2>
+            <p>
+              Loja përdor <b>ES6 Modules</b>, të cilat shfletuesit nuk i lejojnë
+              nga <code>file://</code>. Nisja është një klikim larg:
+            </p>
+            <p class="file-cmd">Kliko dy herë mbi <b>start.bat</b> (Windows)</p>
+            <p class="file-alt">
+              ose në terminal, brenda dosjes së lojës:<br />
+              <code>python -m http.server 8123</code><br />
+              pastaj hap <code>http://localhost:8123</code>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENUJA KRYESORE -->
+      <section class="screen" id="screen-menu">
+        <div class="menu-wrap">
+          <h1 class="logo logo-big">ULTIMATE<span>HEAD FOOTBALL</span></h1>
+
+          <nav class="menu-buttons">
+            <button class="btn btn-primary" data-action="play" data-i18n="play">LUAJ</button>
+            <button class="btn" data-action="settings" data-i18n="settings">CILËSIMET</button>
+            <button class="btn btn-ghost" data-action="exit" data-i18n="exit">DIL</button>
+          </nav>
+
+          <aside class="panel panel-stats">
+            <h2 data-i18n="controls">KONTROLLET</h2>
+            <p class="controls-line"><b>P1</b> <span data-i18n="p1Controls"></span></p>
+            <p class="controls-line"><b>P2</b> <span data-i18n="p2Controls"></span></p>
+          </aside>
+
+          <p id="exit-note" class="exit-note">Mbylle skedën për të dalë. 👋</p>
+        </div>
+      </section>
+
+      <!-- PËRGATITJA E NDESHJES -->
+      <section class="screen" id="screen-select">
+        <header class="select-header">
+          <button class="btn btn-small" data-action="back" data-i18n="back">KTHEHU</button>
+          <h2 data-i18n="selectTitle">PËRGATITJA E NDESHJES</h2>
+          <button class="btn btn-primary btn-small" data-action="start" data-i18n="start">FILLO NDESHJEN</button>
+        </header>
+
+        <div class="select-body">
+          <!-- 1) Cilësimet e përbashkëta: modaliteti, moti, stadiumi, koha -->
+          <div class="shared-column">
+            <h3 class="block-title">NDESHJA</h3>
+            <h4 data-i18n="mode">Modaliteti</h4>
+            <div id="mode-list" class="card-row card-row-wrap"></div>
+            <div id="difficulty-block">
+              <h4 data-i18n="difficulty">Vështirësia</h4>
+              <div id="difficulty-list" class="card-row card-row-wrap"></div>
+            </div>
+            <h4 data-i18n="weather">Moti</h4>
+            <div id="weather-list" class="card-row card-row-wrap"></div>
+            <h4 data-i18n="stadium">Stadiumi</h4>
+            <div id="stadium-list" class="card-row card-row-wrap"></div>
+            <h4 data-i18n="time">Koha</h4>
+            <div id="time-list" class="card-row card-row-wrap"></div>
+          </div>
+
+          <!-- 2) Lojtari 1 -->
+          <div class="player-column" data-slot="p1">
+            <h3 class="player-title p1"><span data-i18n="player1">LOJTARI 1</span></h3>
+            <div id="p1-preview" class="preview"></div>
+            <h4 data-i18n="character">Personazhi</h4>
+            <div id="p1-characters" class="card-row"></div>
+            <h4 data-i18n="team">Ekipi</h4>
+            <div id="p1-teams" class="card-row"></div>
+            <h4 data-i18n="ball">Topi</h4>
+            <div id="p1-balls" class="card-row"></div>
+          </div>
+
+          <!-- 3) Lojtari 2 -->
+          <div class="player-column" data-slot="p2">
+            <h3 class="player-title p2"><span data-i18n="player2">LOJTARI 2</span></h3>
+            <div id="p2-preview" class="preview"></div>
+            <h4 data-i18n="character">Personazhi</h4>
+            <div id="p2-characters" class="card-row"></div>
+            <h4 data-i18n="team">Ekipi</h4>
+            <div id="p2-teams" class="card-row"></div>
+            <h4 data-i18n="ball">Topi</h4>
+            <div id="p2-balls" class="card-row"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CILËSIMET -->
+      <section class="screen" id="screen-settings">
+        <div class="panel panel-settings">
+          <h2 data-i18n="settings">CILËSIMET</h2>
+
+          <label class="row">
+            <span data-i18n="musicVolume">Volumi i muzikës</span>
+            <input type="range" id="opt-music" min="0" max="100" step="1" />
+            <output id="out-music">45%</output>
+          </label>
+
+          <label class="row">
+            <span data-i18n="effectsVolume">Volumi i efekteve</span>
+            <input type="range" id="opt-effects" min="0" max="100" step="1" />
+            <output id="out-effects">80%</output>
+          </label>
+
+          <label class="row row-toggle">
+            <span data-i18n="fullscreen">Ekran i plotë</span>
+            <input type="checkbox" id="opt-fullscreen" />
+          </label>
+
+          <label class="row row-toggle">
+            <span data-i18n="showFps">Trego FPS</span>
+            <input type="checkbox" id="opt-fps" />
+          </label>
+
+          <label class="row row-toggle">
+            <span data-i18n="shadows">Hijet</span>
+            <input type="checkbox" id="opt-shadows" />
+          </label>
+
+          <label class="row row-toggle">
+            <span data-i18n="particlesOpt">Grimcat</span>
+            <input type="checkbox" id="opt-particles" />
+          </label>
+
+          <label class="row">
+            <span data-i18n="language">Gjuha</span>
+            <select id="opt-language"></select>
+          </label>
+
+          <div class="row row-actions">
+            <button class="btn btn-primary btn-small" data-action="back" data-i18n="back">KTHEHU</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAUZA -->
+      <section class="screen screen-overlay" id="screen-pause">
+        <div class="panel panel-pause">
+          <h2 data-i18n="paused">PAUZË</h2>
+          <div id="pause-info" class="pause-info"></div>
+          <button class="btn btn-primary" data-action="resume" data-i18n="resume">VAZHDO</button>
+          <button class="btn" data-action="restart" data-i18n="restart">RINIS</button>
+          <button class="btn" data-action="settings" data-i18n="settings">CILËSIMET</button>
+          <button class="btn btn-ghost" data-action="menu" data-i18n="mainMenu">MENU KRYESORE</button>
+        </div>
+      </section>
+
+      <!-- FUNDI I NDESHJES -->
+      <section class="screen screen-overlay" id="screen-winner">
+        <div class="panel panel-winner">
+          <h2 id="winner-title">FITUES</h2>
+          <div id="winner-art" class="winner-art"></div>
+          <p id="winner-name" class="winner-name"></p>
+          <p id="winner-score" class="winner-score"></p>
+          <div class="winner-actions">
+            <button class="btn btn-primary" data-action="again" data-i18n="playAgain">LUAJ SËRISH</button>
+            <button class="btn btn-ghost" data-action="menu" data-i18n="mainMenu">MENU KRYESORE</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Zbulimi i hapjes me file:// — ES Modules nuk lejohen pa server lokal. -->
+  <script>
+    if (location.protocol === 'file:') {
+      document.getElementById('file-warning').classList.remove('hidden');
+      document.getElementById('load-label').textContent = 'Nevojitet server lokal';
+    }
+  </script>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

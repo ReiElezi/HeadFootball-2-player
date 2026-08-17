@@ -1,0 +1,74 @@
+/* =========================================================
+   responsive.css — përshtatja për ekrane të ndryshme
+   ========================================================= */
+
+/* Laptop dhe ekrane mesatare */
+@media (max-width: 1500px) {
+  .card { width: clamp(92px, 9vw, 118px); }
+}
+
+/* Tablet */
+@media (max-width: 1080px) {
+  .menu-wrap {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'logo' 'buttons' 'stats';
+    justify-items: center;
+  }
+  .menu-buttons { width: min(90vw, 420px); }
+  .panel-stats { width: min(90vw, 420px); }
+  .select-header h2 { font-size: 20px; }
+}
+
+/* Telefon */
+@media (max-width: 720px) {
+  .logo-big { font-size: 34px; }
+  .btn { padding: 12px 20px; font-size: 15px; }
+  .menu-buttons .btn { padding: 14px 18px; font-size: 16px; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .card { width: 88px; }
+  .card-art { height: 54px; }
+  .panel { padding: 16px; border-radius: 16px; }
+  .row { grid-template-columns: 1fr auto; gap: 10px; }
+  .row output { grid-column: 2; }
+  input[type='range'] { width: 100%; grid-column: 1 / -1; }
+  .touch-btn { width: 68px; height: 68px; font-size: 24px; }
+}
+
+/* Ekrane të ulëta (landscape në telefon) */
+@media (max-height: 520px) {
+  .logo-big { font-size: 28px; margin-bottom: 0; }
+  .menu-wrap { gap: 14px; }
+  .menu-buttons .btn { padding: 10px 16px; }
+  .preview { min-height: 108px; }
+  .preview canvas { width: 68px; }
+}
+
+/* Ekrane shumë të gjera (ultrawide) — kufizon shtrirjen e UI-t */
+@media (min-width: 2200px) {
+  .select-body { width: min(70vw, 1500px); }
+  .menu-wrap { width: min(80vw, 1400px); }
+}
+
+/* Orientimi vertikal: sugjeron rrotullimin për lojë më të mirë */
+@media (orientation: portrait) and (pointer: coarse) {
+  #app::after {
+    content: '↻ Rrotullo pajisjen horizontalisht për përvojën më të mirë';
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    font-size: 13px;
+    pointer-events: none;
+  }
+}
+
+/* Printim (dokumentim) */
+@media print {
+  #app { display: none; }
+  body::after { content: 'Ultimate Head Football — hape në shfletues për të luajtur.'; }
+}

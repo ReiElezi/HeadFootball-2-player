@@ -1,0 +1,72 @@
+/* =========================================================
+   animations.css — keyframes dhe tranzicione të ndërfaqes
+   ========================================================= */
+
+@keyframes screen-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.99); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes pop-in {
+  0%   { opacity: 0; transform: scale(0.55) translateY(30px); }
+  70%  { opacity: 1; transform: scale(1.06) translateY(-4px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes flash {
+  0%, 100% { background-color: transparent; }
+  50%      { background-color: rgba(74, 222, 128, 0.35); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(51, 199, 255, 0.45); }
+  50%      { box-shadow: 0 0 26px 6px rgba(51, 199, 255, 0.25); }
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+@keyframes shimmer {
+  from { background-position: -300% 0; }
+  to   { background-position: 300% 0; }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+/* Butoni kryesor pulson lehtë për të tërhequr vëmendjen. */
+.btn-primary { animation: pulse-glow 2.8s ease-in-out infinite; }
+
+/* Logoja lundron lehtë. */
+.logo-big { animation: float-y 5s ease-in-out infinite; }
+
+/* Efekt shkëlqimi mbi shiritin e ngarkimit. */
+.load-bar {
+  background-image: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent));
+  background-size: 300% 100%;
+  animation: shimmer 2.4s linear infinite;
+}
+
+/* Kartat hyjnë me valë të lehtë. */
+.card { animation: pop-in 0.32s ease-out backwards; }
+.card:nth-child(2) { animation-delay: 0.02s; }
+.card:nth-child(3) { animation-delay: 0.04s; }
+.card:nth-child(4) { animation-delay: 0.06s; }
+.card:nth-child(5) { animation-delay: 0.08s; }
+.card:nth-child(6) { animation-delay: 0.10s; }
+.card:nth-child(n + 7) { animation-delay: 0.12s; }
+
+/* Titulli i fituesit pulson. */
+#winner-title { animation: pop-in 0.6s cubic-bezier(0.2, 1.4, 0.4, 1); }
+
+/* Respekton preferencën e sistemit për lëvizje të reduktuar. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,137 @@
+/* =========================================================
+   game.css — canvas, HUD, pauza, ekrani i fituesit, prekja
+   ========================================================= */
+
+#game-canvas {
+  display: block;
+  background: #050a12;
+  border-radius: 6px;
+  box-shadow: 0 26px 80px rgba(0, 0, 0, 0.75);
+  image-rendering: auto;
+}
+
+#fps {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  z-index: 20;
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid var(--border);
+  color: var(--success);
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+/* Kur nuk ka ekran aktiv, UI nuk bllokon lojën. */
+#ui.is-transparent { background: transparent; pointer-events: none; }
+
+/* ---------- Pauza ---------- */
+
+.panel-pause {
+  max-width: 420px;
+  display: grid;
+  gap: 12px;
+  justify-items: stretch;
+  text-align: center;
+}
+
+.pause-info {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  margin-bottom: 8px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.pause-team { font-size: 20px; font-weight: 700; }
+.pause-score { font-size: 34px; font-weight: 700; color: var(--accent-2); }
+.pause-time {
+  grid-column: 1 / -1;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+}
+
+/* ---------- Fituesi ---------- */
+
+.panel-winner {
+  max-width: 640px;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+#winner-title {
+  font-size: clamp(34px, 4vw, 62px);
+  letter-spacing: 0.2em;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+}
+
+.winner-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 150px;
+}
+
+.winner-art canvas {
+  width: clamp(90px, 10vw, 150px);
+  height: auto;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.55));
+  animation: pop-in 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+}
+.winner-art canvas:nth-child(2) { animation-delay: 0.12s; }
+
+.winner-name { font-size: clamp(17px, 1.6vw, 24px); font-weight: 700; }
+
+.winner-score {
+  font-size: clamp(26px, 3vw, 44px);
+  font-weight: 700;
+  color: var(--accent-2);
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.panel-winner .stats-grid { width: 100%; margin: 8px 0 4px; }
+
+.winner-actions { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+
+/* ---------- Kontrollet me prekje ---------- */
+
+#touch-controls {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 15;
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 22px 26px;
+  pointer-events: none;
+}
+
+.touch-cluster { display: flex; gap: 14px; pointer-events: auto; }
+
+.touch-btn {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  background: rgba(12, 22, 38, 0.55);
+  color: #fff;
+  font-size: 30px;
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.1s ease;
+}
+
+.touch-btn.is-active { transform: scale(0.92); background: rgba(51, 199, 255, 0.5); }
+.touch-jump { background: rgba(74, 222, 128, 0.28); }
+.touch-shoot { background: rgba(255, 107, 74, 0.32); }
